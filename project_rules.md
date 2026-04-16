@@ -6,47 +6,63 @@
 
 ## 技术栈
 
-- **编程语言**: Python 3.9+
-- **HTTP客户端**: httpx
-- **配置管理**: pydantic
-- **命令行界面**: typer
-- **项目管理**: poetry
+- **编程语言**: TypeScript
+- **前端框架**: React 18
+- **构建工具**: Vite
+- **路由**: React Router DOM
+- **状态管理**: Zustand
+- **样式**: Tailwind CSS
+- **HTTP客户端**: Axios
+- **代码规范**: ESLint, Prettier
 
 ## 目录结构
 
 ```
 /workspace
-├── src/                    # 源代码目录
-│   ├── api/               # 阿里云API封装
-│   │   ├── fc/            # 云函数API
-│   │   └── devops/        # 云效API
-│   ├── config/            # 配置管理
-│   ├── utils/             # 工具函数
-│   ├── cli/               # 命令行接口
-│   └── orchestration/     # 编排功能
-├── docs/                  # 文档目录
-├── tests/                 # 测试目录
-├── pyproject.toml         # 项目配置
-└── README.md              # 项目说明
+├── src/
+│   ├── components/        # 通用组件
+│   │   └── ui/           # UI基础组件
+│   ├── pages/            # 页面组件
+│   ├── hooks/            # 自定义 Hooks
+│   ├── utils/            # 工具函数
+│   ├── api/              # API 封装
+│   ├── store/            # 状态管理
+│   ├── types/            # TypeScript 类型定义
+│   ├── styles/           # 样式文件
+│   ├── App.tsx           # 应用入口组件
+│   └── main.tsx          # 应用入口
+├── public/               # 静态资源
+├── index.html            # HTML 模板
+├── package.json          # 项目配置
+├── tsconfig.json         # TypeScript 配置
+├── vite.config.ts        # Vite 配置
+├── tailwind.config.js    # Tailwind CSS 配置
+├── postcss.config.js     # PostCSS 配置
+├── .gitignore            # Git 忽略文件
+└── project_rules.md      # 项目规则
 ```
 
 ## 代码规范
 
 ### 1. 命名规范
-- 文件名：小写字母，用下划线分隔（snake_case）
-- 类名：首字母大写（PascalCase）
-- 函数名：小写字母，用下划线分隔（snake_case）
-- 常量：全大写，用下划线分隔（UPPER_SNAKE_CASE）
+- 文件名：PascalCase（组件）、camelCase（工具、Hook）
+- 组件名：PascalCase
+- 函数名：camelCase
+- 常量：UPPER_SNAKE_CASE
+- 类型/接口：PascalCase，以 I 开头（接口）或 T 开头（类型）
 
 ### 2. 代码风格
-- 遵循 PEP 8 规范
-- 缩进使用 4 个空格
+- 使用 TypeScript，保持严格类型检查
+- 缩进使用 2 个空格
 - 最大行长度 120 字符
-- 使用类型注解（type hints）
+- 使用单引号（JSX 属性用双引号）
+- 语句末尾不加分号
 
-### 3. 文档字符串
-- 所有公共函数、类、模块都需要文档字符串
-- 使用 Google 风格文档字符串
+### 3. 组件开发
+- 优先使用函数组件 + Hooks
+- 每个组件文件只导出一个组件
+- 组件文件命名与组件名一致
+- 使用 `.tsx` 扩展名
 
 ## 模块开发规则
 
@@ -54,22 +70,22 @@
 - 每个阿里云服务对应一个模块
 - 每个API接口封装为独立的函数
 - 使用统一的错误处理机制
-- 返回类型使用 pydantic 模型
+- 返回类型使用 TypeScript 接口定义
 
-### 配置模块（src/config/）
-- 使用 pydantic BaseSettings 管理配置
-- 支持环境变量和配置文件
-- 敏感信息通过环境变量传入
+### 状态管理（src/store/）
+- 使用 Zustand 进行状态管理
+- 按功能模块划分 store
+- 保持 store 的单一职责
 
 ### 工具模块（src/utils/）
 - 通用工具函数放在这里
 - 保持工具函数的纯函数性
-- 提供充分的测试覆盖
+- 提供充分的类型定义
 
-### CLI 模块（src/cli/）
-- 使用 typer 构建命令行界面
-- 每个主要功能对应一个命令
-- 提供清晰的帮助信息
+### 组件模块（src/components/）
+- 通用组件放在这里
+- UI 基础组件放在 ui/ 子目录
+- 组件应保持可复用性和可测试性
 
 ## 功能管理规则
 
@@ -91,12 +107,11 @@
 
 - 新增功能必须添加测试
 - 优先编写单元测试
-- 关键API接口需要集成测试
-- 使用 pytest 作为测试框架
+- 使用 Vitest 作为测试框架
 
 ## 安全规范
 
 - 永不提交 AccessKey 等敏感信息
-- 敏感配置通过环境变量或配置文件（不提交）管理
+- 敏感配置通过环境变量管理
 - 所有API调用需要适当的错误处理
 - 记录日志时避免记录敏感数据
